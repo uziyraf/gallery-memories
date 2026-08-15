@@ -31,7 +31,7 @@ $existing = $stmt->fetch();
 
 if (!$existing) {
     http_response_code(404);
-    echo json_encode(['success' => false, 'message' => 'Memory tidak ditemukan']);
+    echo json_encode(['success' => false, 'message' => 'Kegiatan tidak ditemukan']);
     exit;
 }
 
@@ -39,6 +39,8 @@ $judul     = trim($_POST['judul'] ?? '');
 $kategori  = trim($_POST['kategori'] ?? '');
 $deskripsi = trim($_POST['deskripsi'] ?? '');
 $tanggal   = trim($_POST['tanggal'] ?? date('Y-m-d'));
+$lokasi       = trim($_POST['lokasi'] ?? '');
+$penyelenggara = trim($_POST['penyelenggara'] ?? '');
 
 if ($judul === '') {
     http_response_code(400);
@@ -76,7 +78,7 @@ if (!empty($_FILES['gambar']['name'])) {
     $gambar = $filename;
 }
 
-$stmt = $pdo->prepare('UPDATE memories SET judul = ?, kategori = ?, deskripsi = ?, gambar = ?, tanggal = ? WHERE id = ?');
-$stmt->execute([$judul, $kategori, $deskripsi, $gambar, $tanggal, $id]);
+$stmt = $pdo->prepare('UPDATE memories SET judul = ?, kategori = ?, deskripsi = ?, gambar = ?, tanggal = ?, lokasi = ?, penyelenggara = ? WHERE id = ?');
+$stmt->execute([$judul, $kategori, $deskripsi, $gambar, $tanggal, $lokasi, $penyelenggara, $id]);
 
-echo json_encode(['success' => true, 'message' => 'Memory berhasil diperbarui']);
+echo json_encode(['success' => true, 'message' => 'Kegiatan berhasil diperbarui']);

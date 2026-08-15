@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (!result.success) throw new Error(result.message || 'Gagal memuat data');
 
             if (result.data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="table-empty"><div class="empty-state"><h3>Belum ada data</h3><p>Belum ada memory untuk ditampilkan.</p><a href="add-memory.html" class="btn btn-primary">+ Add Memory</a></div></td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="table-empty"><div class="empty-state"><h3>Belum ada data</h3><p>Belum ada kegiatan untuk ditampilkan.</p><a href="add-memory.html" class="btn btn-primary">+ Add Kegiatan</a></div></td></tr>';
                 return;
             }
 
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const id = btn.dataset.delete;
         const judul = btn.dataset.judul;
 
-        if (!confirm('Yakin ingin menghapus memory "' + judul + '"?')) return;
+        if (!confirm('Yakin ingin menghapus kegiatan "' + judul + '"?')) return;
 
         const body = new URLSearchParams({ id });
         try {
@@ -60,8 +60,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 await loadMemories();
             } else {
                 showMessage(result.message || 'Gagal menghapus', 'error');
-            }
-        } catch (error) {
+            }        } catch (error) {
             console.error(error);
             showMessage('Terjadi kesalahan koneksi', 'error');
         }

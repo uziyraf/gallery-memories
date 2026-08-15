@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const kategori = document.getElementById('kategori');
     const tanggal = document.getElementById('tanggal');
     const gambar = document.getElementById('gambar');
+    const lokasi = document.getElementById('lokasi');
+    const penyelenggara = document.getElementById('penyelenggara');
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -38,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
         formData.append('kategori', kategori.value);
         formData.append('tanggal', tanggal.value);
         formData.append('deskripsi', document.getElementById('deskripsi').value.trim());
+        formData.append('lokasi', lokasi.value.trim());
+        formData.append('penyelenggara', penyelenggara.value.trim());
         formData.append('gambar', gambar.files[0]);
 
         try {
@@ -48,10 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
 
             if (result.success) {
-                showMessage('Memory berhasil disimpan! Mengarahkan kembali...', 'success');
+                showMessage('Kegiatan berhasil disimpan! Mengarahkan kembali...', 'success');
                 setTimeout(() => { window.location.href = 'memories.html'; }, 1200);
             } else {
-                showMessage(result.message || 'Gagal menyimpan memory', 'error');
+                showMessage(result.message || 'Gagal menyimpan kegiatan', 'error');
                 btn.disabled = false;
                 btn.textContent = 'Save Memory';
             }

@@ -2,7 +2,7 @@
 // Konfigurasi koneksi database menggunakan PDO
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'gallery_memories');
-define('DB_USER', 'root');
+define('DB_USER', 'gallery_memories');
 define('DB_PASS', '');
 
 function getConnection(): PDO

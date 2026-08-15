@@ -11,13 +11,13 @@ if (!$id) {
 }
 
 $pdo  = getConnection();
-$stmt = $pdo->prepare('SELECT id, judul, kategori, deskripsi, gambar, tanggal, created_at FROM memories WHERE id = ?');
+$stmt = $pdo->prepare('SELECT id, judul, kategori, deskripsi, gambar, tanggal, lokasi, penyelenggara, created_at FROM memories WHERE id = ?');
 $stmt->execute([$id]);
 $memory = $stmt->fetch();
 
 if (!$memory) {
     http_response_code(404);
-    echo json_encode(['success' => false, 'message' => 'Memory tidak ditemukan']);
+    echo json_encode(['success' => false, 'message' => 'Kegiatan tidak ditemukan']);
     exit;
 }
 

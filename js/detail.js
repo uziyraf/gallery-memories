@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const result = await response.json();
 
         if (!result.success) {
-            renderError(result.message || 'Memory tidak ditemukan');
+            renderError(result.message || 'Kegiatan tidak ditemukan');
             return;
         }
 
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function renderDetail(memory) {
         wrapper.innerHTML = `
-            <a href="gallery.html" class="detail-back">← Kembali ke Gallery</a>
+            <a href="gallery.html" class="detail-back">← Kembali ke Kegiatan</a>
             <div class="detail-card">
                 <div class="detail-image">
                     <img src="${memory.gambar}" alt="${memory.judul}">
@@ -38,7 +38,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <span class="memory-card-category">${memory.kategori}</span>
                     <h1 class="detail-title">${memory.judul}</h1>
                     <p class="detail-date">📅 ${memory.tanggal}</p>
-                    <p class="detail-description">${memory.deskripsi || 'Tidak ada deskripsi untuk kenangan ini.'}</p>
+                    ${memory.lokasi ? `<p class="detail-location">📍 ${memory.lokasi}</p>` : ''}
+                    ${memory.penyelenggara ? `<p class="detail-organizer">🏛️ Diselenggarakan oleh: ${memory.penyelenggara}</p>` : ''}
+                    <p class="detail-description">${memory.deskripsi || 'Tidak ada deskripsi untuk kegiatan ini.'}</p>
                 </div>
             </div>
         `;
@@ -47,9 +49,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     function renderError(message) {
         wrapper.innerHTML = `
             <div class="empty-state">
-                <h3>Memory tidak ditemukan</h3>
+                <h3>Kegiatan tidak ditemukan</h3>
                 <p>${message}</p>
-                <a href="gallery.html" class="btn btn-primary">Kembali ke Gallery</a>
+                <a href="gallery.html" class="btn btn-primary">Kembali ke Kegiatan</a>
             </div>
         `;
     }

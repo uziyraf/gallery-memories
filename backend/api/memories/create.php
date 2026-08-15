@@ -20,6 +20,8 @@ $judul     = trim($_POST['judul'] ?? '');
 $kategori  = trim($_POST['kategori'] ?? '');
 $deskripsi = trim($_POST['deskripsi'] ?? '');
 $tanggal   = trim($_POST['tanggal'] ?? date('Y-m-d'));
+$lokasi       = trim($_POST['lokasi'] ?? '');
+$penyelenggara = trim($_POST['penyelenggara'] ?? '');
 
 if ($judul === '') {
     http_response_code(400);
@@ -58,7 +60,7 @@ if (!empty($_FILES['gambar']['name'])) {
 }
 
 $pdo  = getConnection();
-$stmt = $pdo->prepare('INSERT INTO memories (judul, kategori, deskripsi, gambar, tanggal) VALUES (?, ?, ?, ?, ?)');
-$stmt->execute([$judul, $kategori, $deskripsi, $filename, $tanggal]);
+$stmt = $pdo->prepare('INSERT INTO memories (judul, kategori, deskripsi, gambar, tanggal, lokasi, penyelenggara) VALUES (?, ?, ?, ?, ?, ?, ?)');
+$stmt->execute([$judul, $kategori, $deskripsi, $filename, $tanggal, $lokasi, $penyelenggara]);
 
-echo json_encode(['success' => true, 'message' => 'Memory berhasil ditambahkan', 'id' => (int) $pdo->lastInsertId()]);
+echo json_encode(['success' => true, 'message' => 'Kegiatan berhasil ditambahkan', 'id' => (int) $pdo->lastInsertId()]);

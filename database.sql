@@ -22,9 +22,15 @@ CREATE TABLE memories (
     deskripsi TEXT,
     gambar VARCHAR(255) NOT NULL,
     tanggal DATE NOT NULL,
+    lokasi VARCHAR(150) DEFAULT NULL,
+    penyelenggara VARCHAR(150) DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Untuk database yang sudah terlanjur dibuat, jalankan perintah berikut sekali:
+-- ALTER TABLE memories ADD COLUMN lokasi VARCHAR(150) DEFAULT NULL AFTER tanggal;
+-- ALTER TABLE memories ADD COLUMN penyelenggara VARCHAR(150) DEFAULT NULL AFTER lokasi;
 
 INSERT INTO admin (username, password) VALUES
 ('admin', '$2y$10$63C15Y9ky8yWomLa1HR8E.ipTCr22CvvY84xkVKWMYEUkgTW/gvva')

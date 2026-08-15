@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../config/database.php';
 
 $pdo = getConnection();
 
-$stmt = $pdo->query('SELECT id, judul, kategori, deskripsi, gambar, tanggal, created_at FROM memories ORDER BY tanggal DESC, id DESC');
+$stmt = $pdo->query('SELECT id, judul, kategori, deskripsi, gambar, tanggal, lokasi, penyelenggara, created_at FROM memories ORDER BY tanggal DESC, id DESC');
 $memories = $stmt->fetchAll();
 
 foreach ($memories as &$m) {

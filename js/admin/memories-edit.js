@@ -10,12 +10,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     const deskripsi = document.getElementById('deskripsi');
     const gambar = document.getElementById('gambar');
     const currentImage = document.getElementById('currentImage');
+    const lokasi = document.getElementById('lokasi');
+    const penyelenggara = document.getElementById('penyelenggara');
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
 
     if (!id) {
-        showMessage('ID memory tidak ditemukan', 'error');
+        showMessage('ID kegiatan tidak ditemukan', 'error');
         return;
     }
 
@@ -26,7 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const result = await response.json();
         if (!result.success) {
-            showMessage(result.message || 'Memory tidak ditemukan', 'error');
+            showMessage(result.message || 'Kegiatan tidak ditemukan', 'error');
             return;
         }
 
@@ -35,12 +37,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         kategori.value = memory.kategori || '';
         tanggal.value = memory.tanggal;
         deskripsi.value = memory.deskripsi || '';
+        lokasi.value = memory.lokasi || '';
+        penyelenggara.value = memory.penyelenggara || '';
 
         currentImage.src = '../' + memory.gambar;
         currentImage.hidden = false;
     } catch (error) {
         console.error(error);
-        showMessage('Gagal memuat data memory', 'error');
+        showMessage('Gagal memuat data kegiatan', 'error');
     }
 
     form.addEventListener('submit', async (event) => {
@@ -72,6 +76,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         formData.append('kategori', kategori.value);
         formData.append('tanggal', tanggal.value);
         formData.append('deskripsi', deskripsi.value.trim());
+        formData.append('lokasi', lokasi.value.trim());
+        formData.append('penyelenggara', penyelenggara.value.trim());
         if (gambar.files.length) {
             formData.append('gambar', gambar.files[0]);
         }
@@ -84,10 +90,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const result = await response.json();
 
             if (result.success) {
-                showMessage('Memory berhasil diperbarui! Mengarahkan kembali...', 'success');
+                showMessage('Kegiatan berhasil diperbarui! Mengarahkan kembali...', 'success');
                 setTimeout(() => { window.location.href = 'memories.html'; }, 1200);
             } else {
-                showMessage(result.message || 'Gagal memperbarui memory', 'error');
+                showMessage(result.message || 'Gagal memperbarui kegiatan', 'error');
                 btn.disabled = false;
                 btn.textContent = 'Update Memory';
             }

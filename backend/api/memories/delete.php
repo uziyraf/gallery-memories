@@ -31,7 +31,7 @@ $existing = $stmt->fetch();
 
 if (!$existing) {
     http_response_code(404);
-    echo json_encode(['success' => false, 'message' => 'Memory tidak ditemukan']);
+    echo json_encode(['success' => false, 'message' => 'Kegiatan tidak ditemukan']);
     exit;
 }
 
@@ -43,4 +43,4 @@ if (file_exists($file)) {
     unlink($file);
 }
 
-echo json_encode(['success' => true, 'message' => 'Memory berhasil dihapus']);
+echo json_encode(['success' => true, 'message' => 'Kegiatan berhasil dihapus']);

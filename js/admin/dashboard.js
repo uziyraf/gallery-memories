@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const topCategory = Object.keys(categories).sort((a, b) => categories[b] - categories[a])[0] || '-';
 
         const statCards = [
-            { label: 'Total Memories', value: total, icon: '🖼️' },
+            { label: 'Total Kegiatan', value: total, icon: '🖼️' },
             { label: 'Kategori', value: Object.keys(categories).length, icon: '🗂️' },
             { label: 'Terbanyak', value: topCategory, icon: '🏷️' }
         ];
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const recent = memories.slice(0, 3);
         if (recent.length === 0) {
-            recentGrid.innerHTML = '<div class="empty-state admin-empty"><h3>Belum ada memory</h3><p>Tambahkan memory pertama kamu.</p><a href="add-memory.html" class="btn btn-primary">Tambah Memory</a></div>';
+            recentGrid.innerHTML = '<div class="empty-state admin-empty"><h3>Belum ada kegiatan</h3><p>Tambahkan kegiatan pertama kamu.</p><a href="add-memory.html" class="btn btn-primary">Tambah Kegiatan</a></div>';
         } else {
             recentGrid.innerHTML = recent.map(memory => `
                 <div class="memory-card">
@@ -54,6 +54,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <div class="memory-card-body">
                         <span class="memory-card-category">${memory.kategori}</span>
                         <h3 class="memory-card-title">${memory.judul}</h3>
+                        ${memory.penyelenggara ? `<span class="memory-card-organizer">🏛️ ${memory.penyelenggara}</span>` : ''}
                         <span class="memory-card-date">📅 ${memory.tanggal}</span>
                     </div>
                 </div>

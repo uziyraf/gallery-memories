@@ -1,14 +1,15 @@
-/* ============ Variables (Spider-Man Classic Theme) ============ */
+/* ============ Variables (Humanika Theme) ============ */
 :root {
-    --spider-red: #E63946;
-    --spider-red-dark: #C42C38;
+    --spider-red: #8A1C14;
+    --spider-red-dark: #990000;
+    --spider-yellow: #FFE600;
     --spider-blue-dark: #1D3557;
     --spider-blue: #457B9D;
     --spider-white: #F1FAEE;
     --spider-black: #1D1D1D;
 
     --primary: var(--spider-red);
-    --primary-soft: #fde7e9;
+    --primary-soft: #f7e2e0;
     --primary-dark: var(--spider-red-dark);
     --secondary: var(--spider-blue);
     --bg-dark: var(--spider-blue-dark);
@@ -41,15 +42,16 @@ img {
     display: block;
 }
 
-/* Landing page background (jaring spider web) */
+/* Landing page background (logo humanika) */
 .page-home {
     background-color: var(--spider-blue-dark);
     background-image:
         linear-gradient(rgba(29, 53, 87, 0.6), rgba(29, 53, 87, 0.85)),
-        url('../assets/images/gambar-jaring-spiderman-38.png');
+        url('../assets/images/images-removebg-preview.png');
     background-size: auto, 320px;
     background-repeat: repeat;
     background-attachment: fixed;
+    background-position: center;
 }
 
 .container {
@@ -141,8 +143,15 @@ img {
 }
 
 @keyframes pulse-red {
-    0%, 100% { box-shadow: 4px 4px 0 var(--spider-black), 0 0 0 0 rgba(230, 57, 70, 0.5); }
-    50% { box-shadow: 4px 4px 0 var(--spider-black), 0 0 20px 4px rgba(230, 57, 70, 0.55); }
+
+    0%,
+    100% {
+        box-shadow: 4px 4px 0 var(--spider-black), 0 0 0 0 rgba(138, 28, 20, 0.5);
+    }
+
+    50% {
+        box-shadow: 4px 4px 0 var(--spider-black), 0 0 20px 4px rgba(138, 28, 20, 0.55);
+    }
 }
 
 /* ============ Navbar ============ */
@@ -182,7 +191,8 @@ img {
 }
 
 .navbar-logo {
-    font-size: 26px;
+    height: 30px;
+    width: auto;
     filter: drop-shadow(2px 2px 0 var(--spider-black));
 }
 
@@ -216,7 +226,7 @@ img {
 }
 
 .nav-link:hover {
-    background: var(--spider-white);
+    background: var(--spider-yellow);
     color: var(--spider-red);
     border-color: var(--spider-black);
     box-shadow: 2px 2px 0 var(--spider-black);
@@ -229,7 +239,7 @@ img {
 }
 
 .nav-link-admin:hover {
-    background: var(--spider-white);
+    background: var(--spider-yellow);
     color: var(--spider-black);
 }
 
@@ -270,16 +280,22 @@ img {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('../assets/images/gambar-jaring-spiderman-38.png');
-    background-size: 420px;
+    background-image: url('../assets/images/images-removebg-preview.png');
+    background-size: 320px;
     background-repeat: repeat;
+    background-position: center;
     opacity: 0.12;
     animation: web-slide 24s linear infinite;
 }
 
 @keyframes web-slide {
-    from { background-position: 0 0; }
-    to { background-position: 420px 420px; }
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 420px 420px;
+    }
 }
 
 .hero::after {
@@ -323,7 +339,7 @@ img {
     text-transform: uppercase;
     color: var(--spider-white);
     -webkit-text-stroke: 2px var(--spider-black);
-    text-shadow: 4px 4px 0 var(--spider-black), 0 0 30px rgba(230, 57, 70, 0.6);
+    text-shadow: 4px 4px 0 var(--spider-black), 0 0 30px rgba(138, 28, 20, 0.6);
 }
 
 .hero-title .red {
@@ -410,7 +426,7 @@ img {
 
 .memory-card:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 10px 10px 0 rgba(230, 57, 70, 0.4);
+    box-shadow: 10px 10px 0 rgba(138, 28, 20, 0.4);
 }
 
 .memory-card-image {
@@ -426,8 +442,9 @@ img {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('../assets/images/gambar-jaring-spiderman-38.png');
+    background-image: url('../assets/images/images-removebg-preview.png');
     background-size: 180px;
+    background-position: center;
     opacity: 0.08;
 }
 
@@ -484,6 +501,20 @@ img {
     color: var(--spider-blue);
     font-size: 13px;
     font-weight: 700;
+}
+
+.memory-card-organizer {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ============ Video Section ============ */
+.video {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
 }
 
 /* ============ Empty State ============ */
@@ -605,6 +636,13 @@ img {
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 12px;
+}
+
+.detail-location,
+.detail-organizer {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 8px;
 }
 
 .detail-description {

@@ -21,7 +21,7 @@ if ($username === '' || $password === '') {
 }
 
 $pdo   = getConnection();
-$stmt  = $pdo->prepare('SELECT id, username, password FROM admins WHERE username = ? LIMIT 1');
+$stmt  = $pdo->prepare('SELECT id, username, password FROM admin WHERE username = ? LIMIT 1');
 $stmt->execute([$username]);
 $admin = $stmt->fetch();
 

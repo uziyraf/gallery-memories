@@ -1,0 +1,648 @@
+/* ============ Variables (Spider-Man Classic Theme) ============ */
+:root {
+    --spider-red: #E63946;
+    --spider-red-dark: #C42C38;
+    --spider-blue-dark: #1D3557;
+    --spider-blue: #457B9D;
+    --spider-white: #F1FAEE;
+    --spider-black: #1D1D1D;
+
+    --primary: var(--spider-red);
+    --primary-soft: #fde7e9;
+    --primary-dark: var(--spider-red-dark);
+    --secondary: var(--spider-blue);
+    --bg-dark: var(--spider-blue-dark);
+    --danger: var(--spider-red);
+    --danger-dark: var(--spider-red-dark);
+    --dark: var(--spider-black);
+    --border: #d9e2ec;
+    --text: #1D1D1D;
+    --text-muted: #5a6a7f;
+    --bg: #ffffff;
+    --bg-soft: #F1FAEE;
+}
+
+/* ============ Reset ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial Black', 'Segoe UI', Roboto, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Landing page background (jaring spider web) */
+.page-home {
+    background-color: var(--spider-blue-dark);
+    background-image:
+        linear-gradient(rgba(29, 53, 87, 0.6), rgba(29, 53, 87, 0.85)),
+        url('../assets/images/gambar-jaring-spiderman-38.png');
+    background-size: auto, 320px;
+    background-repeat: repeat;
+    background-attachment: fixed;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============ Comic Halftone Pattern ============ */
+.halftone {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.halftone-red {
+    background-image: radial-gradient(var(--spider-red) 2px, transparent 2px);
+    background-size: 16px 16px;
+}
+
+.halftone-blue {
+    background-image: radial-gradient(var(--spider-blue) 2px, transparent 2px);
+    background-size: 16px 16px;
+}
+
+/* ============ Buttons ============ */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--spider-red);
+    color: var(--spider-white);
+    border-color: var(--spider-black);
+    box-shadow: 4px 4px 0 var(--spider-black);
+}
+
+.btn-primary:hover {
+    background: var(--spider-red-dark);
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0 var(--spider-black);
+}
+
+.btn-secondary {
+    background: var(--spider-white);
+    color: var(--spider-blue-dark);
+    border-color: var(--spider-blue-dark);
+    box-shadow: 4px 4px 0 var(--spider-blue-dark);
+}
+
+.btn-secondary:hover {
+    background: #ffffff;
+    transform: translate(-1px, -1px);
+}
+
+.btn-danger {
+    background: var(--spider-black);
+    color: var(--spider-white);
+    border-color: var(--spider-black);
+    box-shadow: 3px 3px 0 var(--spider-red);
+}
+
+.btn-danger:hover {
+    background: #333;
+}
+
+.btn-hero {
+    font-size: 18px;
+    padding: 16px 34px;
+    border-radius: 12px;
+    animation: pulse-red 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% { box-shadow: 4px 4px 0 var(--spider-black), 0 0 0 0 rgba(230, 57, 70, 0.5); }
+    50% { box-shadow: 4px 4px 0 var(--spider-black), 0 0 20px 4px rgba(230, 57, 70, 0.55); }
+}
+
+/* ============ Navbar ============ */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(180deg, var(--spider-red) 0%, var(--spider-red-dark) 100%);
+    border-bottom: 4px solid var(--spider-black);
+    box-shadow: 0 4px 0 rgba(29, 53, 87, 0.25);
+}
+
+.navbar::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background:
+        repeating-linear-gradient(90deg, var(--spider-black) 0 18px, transparent 18px 24px);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--spider-white);
+}
+
+.navbar-logo {
+    font-size: 26px;
+    filter: drop-shadow(2px 2px 0 var(--spider-black));
+}
+
+.navbar-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: var(--spider-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    -webkit-text-stroke: 1px var(--spider-black);
+    text-shadow: 2px 2px 0 var(--spider-black);
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    text-decoration: none;
+    color: var(--spider-white);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+    background: var(--spider-white);
+    color: var(--spider-red);
+    border-color: var(--spider-black);
+    box-shadow: 2px 2px 0 var(--spider-black);
+}
+
+.nav-link-admin {
+    background: var(--spider-black);
+    color: var(--spider-white);
+    border: 2px solid var(--spider-white);
+}
+
+.nav-link-admin:hover {
+    background: var(--spider-white);
+    color: var(--spider-black);
+}
+
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background: var(--spider-black);
+    border: 2px solid var(--spider-white);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.toggle-bar {
+    width: 22px;
+    height: 3px;
+    background: var(--spider-white);
+    border-radius: 2px;
+    margin: 0 auto;
+}
+
+/* ============ Hero (Spider-Man) ============ */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--spider-blue-dark) 0%, var(--spider-blue) 60%, var(--spider-red) 160%);
+    color: var(--spider-white);
+    padding: 150px 20px 160px;
+    text-align: center;
+    overflow: hidden;
+    border-bottom: 6px solid var(--spider-black);
+}
+
+/* Web pattern */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/images/gambar-jaring-spiderman-38.png');
+    background-size: 420px;
+    background-repeat: repeat;
+    opacity: 0.12;
+    animation: web-slide 24s linear infinite;
+}
+
+@keyframes web-slide {
+    from { background-position: 0 0; }
+    to { background-position: 420px 420px; }
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 240px;
+    height: 240px;
+    background-image: radial-gradient(circle at 35% 35%, var(--spider-red-dark) 18%, var(--spider-red) 40%, transparent 41%);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.hero-eyes {
+    display: inline-block;
+    background: var(--spider-white);
+    color: var(--spider-black);
+    border: 3px solid var(--spider-black);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 900;
+    margin-bottom: 18px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--spider-white);
+    -webkit-text-stroke: 2px var(--spider-black);
+    text-shadow: 4px 4px 0 var(--spider-black), 0 0 30px rgba(230, 57, 70, 0.6);
+}
+
+.hero-title .red {
+    color: var(--spider-red);
+}
+
+.hero-description {
+    font-size: 19px;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+    color: var(--spider-white);
+    max-width: 620px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+}
+
+/* ============ Section / Section Title ============ */
+.section {
+    padding: 56px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 28px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--spider-blue-dark);
+    position: relative;
+    padding-bottom: 14px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 6px;
+    background:
+        linear-gradient(90deg, transparent, var(--spider-black) 10%, var(--spider-red) 45%, var(--spider-black) 55%, transparent 90%);
+    background-size: 16px 6px;
+    border-radius: 3px;
+}
+
+/* ============ Search Bar ============ */
+.search-bar {
+    max-width: 520px;
+    margin: 0 auto 36px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 3px solid var(--spider-blun-dark, var(--spider-blue-dark));
+    border-radius: 12px;
+    font-size: 15px;
+    background: var(--spider-white);
+    font-family: inherit;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--spider-red);
+    box-shadow: 4px 4px 0 var(--spider-black);
+}
+
+/* ============ Memory Grid & Card ============ */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.memory-card {
+    background: #fff;
+    border: 3px solid var(--spider-black);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(29, 53, 87, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.memory-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 10px 10px 0 rgba(230, 57, 70, 0.4);
+}
+
+.memory-card-image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--spider-black);
+    position: relative;
+}
+
+.memory-card-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/images/gambar-jaring-spiderman-38.png');
+    background-size: 180px;
+    opacity: 0.08;
+}
+
+.memory-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.memory-card:hover .memory-card-image img {
+    transform: scale(1.08);
+}
+
+.memory-card-body {
+    padding: 16px;
+    background:
+        linear-gradient(45deg, transparent 48%, rgba(29, 53, 87, 0.05) 48% 52%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(29, 53, 87, 0.05) 48% 52%, transparent 52%);
+    background-color: #fff;
+}
+
+.memory-card-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin: 6px 0 0;
+    color: var(--spider-blue-dark);
+    text-transform: uppercase;
+}
+
+.memory-card-category {
+    display: inline-block;
+    background: var(--spider-red);
+    color: var(--spider-white);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--spider-black);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.memory-card-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 8px;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+.memory-card-date {
+    display: block;
+    margin-top: 8px;
+    color: var(--spider-blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ============ Empty State ============ */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state h3 {
+    font-size: 22px;
+    color: var(--spider-blue-dark);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.empty-state p {
+    margin-bottom: 20px;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+/* ============ Footer ============ */
+.footer {
+    background: var(--spider-blue-dark);
+    color: var(--spider-white);
+    padding: 44px 0;
+    text-align: center;
+    border-top: 6px solid var(--spider-black);
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background:
+        repeating-linear-gradient(90deg, var(--spider-black) 0 18px, transparent 18px 24px);
+}
+
+.footer-title {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--spider-white);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 var(--spider-black);
+}
+
+.footer-text {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-text a {
+    color: var(--spider-red);
+}
+
+.footer-subtext {
+    font-size: 13px;
+    color: rgba(241, 250, 238, 0.7);
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+/* ============ Detail Page ============ */
+.detail-wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.detail-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--spider-blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.detail-back:hover {
+    color: var(--spider-red);
+}
+
+.detail-card {
+    background: #fff;
+    border: 4px solid var(--spider-black);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 rgba(29, 53, 87, 0.3);
+}
+
+.detail-image img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+}
+
+.detail-content {
+    padding: 24px 28px;
+    background:
+        linear-gradient(45deg, transparent 48%, rgba(29, 53, 87, 0.05) 48% 52%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(29, 53, 87, 0.05) 48% 52%, transparent 52%);
+    background-size: 18px 18px;
+    background-color: #fff;
+}
+
+.detail-title {
+    font-size: 30px;
+    font-weight: 900;
+    margin: 8px 0 4px;
+    color: var(--spider-blue-dark);
+    text-transform: uppercase;
+}
+
+.detail-date {
+    color: var(--spider-blue);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.detail-description {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.7;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+}
+
+/* ============ Responsive ============ */
+@media (max-width: 768px) {
+    .navbar-toggle {
+        display: flex;
+    }
+
+    .navbar-menu {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--spider-red);
+        border-bottom: 4px solid var(--spider-black);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 10px;
+        display: none;
+    }
+
+    .navbar-menu.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 90px 20px 100px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+}

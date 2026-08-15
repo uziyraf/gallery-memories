@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Memories — Gallery Memories</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="memories">
+    <div class="admin-layout">
+        <div id="adminSidebar"></div>
+        <main class="admin-main">
+            <div class="admin-header admin-header-between">
+                <div>
+                    <h1 class="admin-page-title">Data Memories</h1>
+                    <p class="admin-subtitle">Kelola seluruh kenangan yang ada di galeri</p>
+                </div>
+                <a href="add-memory.html" class="btn btn-primary">+ Add Memory</a>
+            </div>
+
+            <div class="admin-card">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Image</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memoryTableBody">
+                        <tr>
+                            <td colspan="5" class="table-empty">
+                                <div class="empty-state">
+                                    <h3>Belum ada data</h3>
+                                    <p>Belum ada memory untuk ditampilkan.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="form-message" id="tableMessage" hidden></p>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/admin/memories.js"></script>
+</body>
+</html>

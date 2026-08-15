@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — Gallery Memories</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="dashboard">
+    <div class="admin-layout">
+        <div id="adminSidebar"></div>
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1 class="admin-page-title">Dashboard</h1>
+                <p class="admin-greeting" id="greeting"></p>
+            </div>
+
+            <div class="stat-grid" id="statGrid"></div>
+
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h2>Memory Terbaru</h2>
+                    <a href="memories.html" class="btn btn-secondary btn-sm">Lihat Semua</a>
+                </div>
+                <div class="memory-grid admin-recent-grid" id="recentGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/components.js"></script>
+    <script src="../js/admin/dashboard.js"></script>
+</body>
+</html>
